@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.duckdb
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+qdrant_storage/
+data/qdrant_local/
+eval/results.json

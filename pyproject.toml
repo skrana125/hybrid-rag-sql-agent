@@ -1,0 +1,42 @@
+[project]
+name = "hybrid-rag-sql-agent"
+version = "0.1.0"
+description = "Hybrid RAG + guarded Text-to-SQL agent (LangGraph, Qdrant, DuckDB)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "python-dotenv",
+    "qdrant-client",
+    "fastembed",
+    "duckdb",
+    "sqlglot",
+    "langchain-core",
+    "langgraph",
+    "ragas",
+    "pytest",
+    "httpx",
+    "openai",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai"]
+google = ["langchain-google-genai"]
+ollama = ["langchain-ollama"]
+lakehouse = ["deltalake", "pyarrow"]
+ui = ["streamlit", "pandas"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
